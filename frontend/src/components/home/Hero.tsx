@@ -96,21 +96,21 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-ink pb-16 pt-32 text-paper sm:pb-20 sm:pt-36 lg:min-h-[100svh] lg:pb-24 lg:pt-40"
+      className="relative isolate overflow-hidden bg-page pb-16 pt-32 text-fg sm:pb-20 sm:pt-36 lg:min-h-[100svh] lg:pb-24 lg:pt-40"
     >
       <div className="blueprint pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -right-[18%] top-[-12%] h-[70vw] w-[70vw] rounded-full bg-[radial-gradient(circle,rgba(11,124,255,0.26)_0%,rgba(11,124,255,0.06)_42%,transparent_68%)]"
+        className="glow-cobalt pointer-events-none absolute -right-[18%] top-[-12%] h-[70vw] w-[70vw] rounded-full"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-[-30%] left-[-15%] h-[50vw] w-[50vw] rounded-full bg-[radial-gradient(circle,rgba(255,90,42,0.12)_0%,transparent_62%)]"
+        className="glow-ember pointer-events-none absolute bottom-[-30%] left-[-15%] h-[50vw] w-[50vw] rounded-full"
         aria-hidden="true"
       />
 
       <div className="shell relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="relative z-10 lg:col-span-6">
-          <h1 className="headline mt-6 text-[clamp(2.6rem,11.5vw,4.8rem)] text-paper lg:text-[clamp(2.6rem,6vw,5.75rem)]">
+          <h1 className="headline mt-6 text-[clamp(2.6rem,11.5vw,4.8rem)] text-fg lg:text-[clamp(2.6rem,6vw,5.75rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="block whitespace-nowrap" data-hero-line>
                 Digital systems
@@ -124,10 +124,10 @@ export function Hero() {
           </h1>
 
           <p
-            className="mt-7 flex flex-wrap items-baseline gap-x-2.5 text-xl font-medium tracking-tight text-paper sm:text-2xl"
+            className="mt-7 flex flex-wrap items-baseline gap-x-2.5 text-xl font-medium tracking-tight text-fg sm:text-2xl"
             data-hero-fade
           >
-            <span className="text-paper/70">We build</span>
+            <span className="text-fg/70">We build</span>
             <DynamicText
               words={rotatingWords}
               mode="morph"
@@ -137,7 +137,7 @@ export function Hero() {
           </p>
 
           <p
-            className="mt-5 max-w-[34rem] text-lg leading-relaxed text-paper/70 sm:text-xl"
+            className="mt-5 max-w-[34rem] text-lg leading-relaxed text-fg/70 sm:text-xl"
             data-hero-fade
           >
             Centryx is a full-service IT studio in Noida and Los Angeles. We turn ideas into
@@ -149,11 +149,11 @@ export function Hero() {
               text="Start a project"
               hoverText="Let's talk"
               href="/#contact"
-              className="h-12 bg-cobalt-deep px-7 text-base text-white hover:bg-[#0043a3] md:min-w-0"
+              className="h-12 bg-cobalt-deep px-7 text-base text-white hover:bg-[#003a85] md:min-w-0"
             />
             <Link
               to="/#work"
-              className="link-underline text-base font-medium text-paper/85 hover:text-paper"
+              className="link-underline text-base font-medium text-fg/85 hover:text-fg"
             >
               See selected work
               <ArrowDownRight size={17} aria-hidden="true" />
@@ -171,7 +171,7 @@ export function Hero() {
               <figure
                 key={card.client}
                 data-hero-card={index}
-                className={`absolute overflow-hidden rounded-2xl border border-white/15 bg-ink-soft shadow-[0_24px_70px_rgba(0,0,0,0.5)] ${cardLayout[index]}`}
+                className={`absolute overflow-hidden rounded-2xl border border-fg/15 bg-raised shadow-[0_24px_70px_var(--theme-card-shadow)] ${cardLayout[index]}`}
               >
                 <img
                   src={card.image}
@@ -181,9 +181,9 @@ export function Hero() {
                   loading="eager"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <figcaption className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-ink/95 px-3 py-2 backdrop-blur-md">
-                  <span className="text-sm font-medium text-paper">{card.client}</span>
-                  <span className="hidden text-xs text-paper/75 sm:block">{card.service}</span>
+                <figcaption className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-3 rounded-xl border border-fg/15 bg-page/95 px-3 py-2 backdrop-blur-md">
+                  <span className="text-sm font-medium text-fg">{card.client}</span>
+                  <span className="hidden text-xs text-fg/75 sm:block">{card.service}</span>
                 </figcaption>
               </figure>
             ))}

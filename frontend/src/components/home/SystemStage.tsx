@@ -31,7 +31,7 @@ const beats: readonly Beat[] = [
   },
 ];
 
-const accentBars = ["bg-cobalt", "bg-paper", "bg-ember", "bg-cobalt", "bg-paper", "bg-ember"];
+const accentBars = ["bg-cobalt", "bg-fg/45", "bg-ember", "bg-cobalt", "bg-fg/45", "bg-ember"];
 
 function beatFromProgress(progress: number): number {
   if (progress < 0.25) {
@@ -52,7 +52,7 @@ function beatFromProgress(progress: number): number {
 function StaticStack() {
   return (
     <div
-      className="relative flex h-72 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl border border-white/10 bg-ink-soft"
+      className="relative flex h-72 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl border border-fg/10 bg-panel"
       aria-hidden="true"
     >
       <div className="absolute inset-0 blueprint opacity-60" />
@@ -61,7 +61,7 @@ function StaticStack() {
         <div
           key={accent + String(index)}
           className={cn(
-            "relative flex h-5 w-[68%] items-center justify-end rounded-md border border-white/10 bg-gradient-to-r from-ink-line via-[#1a2333] to-ink-line pr-3",
+            "relative flex h-5 w-[68%] items-center justify-end rounded-md border border-fg/10 bg-gradient-to-r from-fg/5 via-fg/15 to-fg/5 pr-3",
             index % 2 === 0 ? "-translate-x-2" : "translate-x-2"
           )}
         >
@@ -94,10 +94,10 @@ function ProgressRail({ activeBeat, progressRef }: { activeBeat: number; progres
 
   return (
     <div className="mt-10 max-w-md" aria-hidden="true">
-      <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-white/12">
+      <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-fg/12">
         <div ref={fillRef} className="absolute inset-0 origin-left scale-x-0 bg-cobalt" />
       </div>
-      <div className="mt-4 flex items-center justify-between text-sm text-paper/65">
+      <div className="mt-4 flex items-center justify-between text-sm text-fg/65">
         <span>{beats[activeBeat]?.title}</span>
         <span className="tabular-nums">0{activeBeat + 1} / 0{beats.length}</span>
       </div>
@@ -181,13 +181,13 @@ export function SystemStage() {
 
   if (!interactive) {
     return (
-      <section id="system" className="scroll-mt-24 border-t border-white/10 bg-ink text-paper">
+      <section id="system" className="scroll-mt-24 border-t border-fg/10 bg-page text-fg">
         <div className="shell section-pad">
-          <p className="eyebrow text-paper/65">Inside a Centryx build</p>
+          <p className="eyebrow text-fg/70">Inside a Centryx build</p>
           <h2 className="headline mt-6 max-w-[18ch] text-[clamp(2.4rem,6.2vw,4.6rem)]">
             Six disciplines. One system.
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/65">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg/65">
             Most projects need more than one skill. Here is how our work fits together.
           </p>
 
@@ -199,16 +199,16 @@ export function SystemStage() {
               {beats.map((beat, index) => (
                 <li
                   key={beat.title}
-                  className="grid grid-cols-[auto_1fr] gap-x-5 border-t border-white/10 py-6 last:border-b"
+                  className="grid grid-cols-[auto_1fr] gap-x-5 border-t border-fg/10 py-6 last:border-b"
                 >
                   <span className="pt-1 text-sm font-medium tabular-nums text-cobalt">
                     0{index + 1}
                   </span>
                   <div>
-                    <h3 className="text-xl font-medium tracking-tight text-paper sm:text-2xl">
+                    <h3 className="text-xl font-medium tracking-tight text-fg sm:text-2xl">
                       {beat.title}
                     </h3>
-                    <p className="mt-2 max-w-xl text-base leading-relaxed text-paper/65">
+                    <p className="mt-2 max-w-xl text-base leading-relaxed text-fg/65">
                       {beat.body}
                     </p>
                   </div>
@@ -226,19 +226,19 @@ export function SystemStage() {
       ref={sectionRef}
       id="system"
       aria-label="How Centryx connects six services into one system"
-      className="relative scroll-mt-0 bg-ink text-paper"
+      className="relative scroll-mt-0 bg-page text-fg"
     >
       <div ref={trackRef} className="relative h-[360svh]">
         <div className="sticky top-0 flex h-svh items-center overflow-hidden">
           <div className="blueprint pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(11,124,255,0.2)_0%,rgba(11,124,255,0.04)_45%,transparent_70%)]"
+            className="glow-cobalt pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
             aria-hidden="true"
           />
 
           <div className="shell relative grid w-full grid-cols-12 items-center gap-6 pt-20">
             <div className="relative z-10 col-span-5">
-              <p className="eyebrow text-paper/65">Inside a Centryx build</p>
+              <p className="eyebrow text-fg/70">Inside a Centryx build</p>
               <h2 className="headline mt-5 text-[clamp(2.4rem,4.2vw,4.35rem)]">
                 Six disciplines.
                 <br />
@@ -257,10 +257,10 @@ export function SystemStage() {
                         : "pointer-events-none translate-y-3 opacity-0"
                     )}
                   >
-                    <h3 className="text-xl font-medium tracking-tight text-paper sm:text-2xl">
+                    <h3 className="text-xl font-medium tracking-tight text-fg sm:text-2xl">
                       {beat.title}
                     </h3>
-                    <p className="mt-3 max-w-md text-base leading-relaxed text-paper/65 sm:text-lg">
+                    <p className="mt-3 max-w-md text-base leading-relaxed text-fg/65 sm:text-lg">
                       {beat.body}
                     </p>
                   </div>
@@ -278,7 +278,7 @@ export function SystemStage() {
           </div>
 
           <p
-            className="pointer-events-none absolute bottom-6 right-8 text-sm text-paper/60"
+            className="pointer-events-none absolute bottom-6 right-8 text-sm text-fg/60"
             aria-hidden="true"
           >
             Scroll to assemble

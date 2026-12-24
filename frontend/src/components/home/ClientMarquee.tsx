@@ -27,16 +27,16 @@ export function ClientMarquee() {
   }, [reducedMotion]);
 
   return (
-    <section aria-label="Clients we work with" className="border-y border-white/10 bg-ink py-7">
+    <section aria-label="Clients we work with" className="border-y border-fg/10 bg-page py-7">
       <div className="shell flex flex-col gap-2 pb-6 sm:flex-row sm:items-baseline sm:justify-between">
-        <p className="text-base font-medium text-paper/75">
+        <p className="text-base font-medium text-fg/75">
           Trusted by teams in education, hospitality, fintech and industry
         </p>
-        <p className="text-sm text-paper/60">Twelve clients in the portfolio</p>
+        <p className="text-sm text-fg/65">Twelve clients in the portfolio</p>
       </div>
 
       {reducedMotion ? (
-        <ul className="shell flex flex-wrap gap-x-7 gap-y-2 text-base font-medium text-paper/55">
+        <ul className="shell flex flex-wrap gap-x-7 gap-y-2 text-base font-medium text-fg/65">
           {clients.map((client) => (
             <li key={client}>{client}</li>
           ))}
@@ -52,7 +52,7 @@ export function ClientMarquee() {
                 {clients.map((client) => (
                   <li
                     key={`${copy}-${client}`}
-                    className="flex items-center gap-10 pr-10 text-lg font-medium tracking-tight text-paper/55"
+                    className="flex items-center gap-10 pr-10 text-lg font-medium tracking-tight text-fg/65"
                   >
                     <span>{client}</span>
                     <span className="size-1.5 rounded-full bg-cobalt" />

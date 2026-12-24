@@ -55,12 +55,12 @@ export function Services() {
     <section
       ref={sectionRef}
       id="services"
-      className="scroll-mt-24 border-t border-ink/10 bg-paper-soft text-ink"
+      className="scroll-mt-24 border-t border-fg/10 bg-panel text-fg"
     >
       <div className="shell section-pad">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-ink/70" data-services-head>
+            <p className="eyebrow text-fg/70" data-services-head>
               What we do
             </p>
             <h2
@@ -73,18 +73,18 @@ export function Services() {
             </h2>
           </div>
           <div className="lg:col-span-4 lg:col-start-9" data-services-head>
-            <p className="text-lg leading-relaxed text-ink/65">
+            <p className="text-lg leading-relaxed text-fg/65">
               Most projects need more than one skill. We bring strategy, design, engineering and
               growth together so nothing gets lost between vendors.
             </p>
-            <Link to="/services" className="link-underline mt-6 text-base font-medium text-ink">
+            <Link to="/services" className="link-underline mt-6 text-base font-medium text-fg">
               Explore all services
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-ink/15 sm:mt-20" data-service-list>
+        <div className="mt-14 border-t border-fg/15 sm:mt-20" data-service-list>
           {services.map((service, index) => {
             const isActive = index === activeIndex;
             const panelId = `service-panel-${service.slug}`;
@@ -93,7 +93,7 @@ export function Services() {
             return (
               <article
                 key={service.slug}
-                className="service-row border-b border-ink/15"
+                className="service-row border-b border-fg/15"
                 data-active={isActive}
                 data-service-row
               >
@@ -109,12 +109,12 @@ export function Services() {
                     <span
                       className={cn(
                         "col-span-10 text-[clamp(1.65rem,3.4vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.035em] transition-colors duration-300 sm:col-span-7",
-                        isActive ? "text-ink" : "text-ink/55 group-hover:text-ink"
+                        isActive ? "text-fg" : "text-fg/60 group-hover:text-fg"
                       )}
                     >
                       {service.name}
                     </span>
-                    <span className="hidden text-sm leading-snug text-ink/55 sm:col-span-4 sm:block">
+                    <span className="hidden text-sm leading-snug text-fg/60 sm:col-span-4 sm:block">
                       {service.summary}
                     </span>
                     <span className="col-span-2 flex justify-end sm:col-span-1">
@@ -122,8 +122,8 @@ export function Services() {
                         className={cn(
                           "flex size-9 items-center justify-center rounded-full border transition-colors duration-300",
                           isActive
-                            ? "border-ink bg-ink text-paper"
-                            : "border-ink/25 text-ink group-hover:border-ink"
+                            ? "border-fg bg-fg text-page"
+                            : "border-fg/25 text-fg group-hover:border-fg"
                         )}
                       >
                         <Plus
@@ -138,7 +138,7 @@ export function Services() {
                     </span>
 
                     {isActive ? null : (
-                      <span className="col-span-12 text-base leading-relaxed text-ink/65 sm:hidden">
+                      <span className="col-span-12 text-base leading-relaxed text-fg/65 sm:hidden">
                         {service.summary}
                       </span>
                     )}
@@ -153,7 +153,7 @@ export function Services() {
                     className="service-detail"
                   >
                     <div className="grid gap-6 pb-9 sm:grid-cols-12 sm:gap-6 sm:pb-10">
-                      <p className="text-base leading-relaxed text-ink/70 sm:col-span-6 sm:col-start-1 sm:text-lg">
+                      <p className="text-base leading-relaxed text-fg/70 sm:col-span-6 sm:col-start-1 sm:text-lg">
                         {service.description}
                       </p>
                       <div className="sm:col-span-4 sm:col-start-9">
@@ -161,7 +161,7 @@ export function Services() {
                           {service.tags.map((tag) => (
                             <li
                               key={tag}
-                              className="rounded-full border border-ink/15 px-3 py-1.5 text-sm text-ink/75"
+                              className="rounded-full border border-fg/15 px-3 py-1.5 text-sm text-fg/75"
                             >
                               {tag}
                             </li>
@@ -169,7 +169,7 @@ export function Services() {
                         </ul>
                         <Link
                           to={service.path}
-                          className="link-underline mt-5 text-base font-medium text-ink"
+                          className="link-underline mt-5 text-base font-medium text-fg"
                         >
                           Explore service
                           <ArrowUpRight size={17} aria-hidden="true" />

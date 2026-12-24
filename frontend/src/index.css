@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @font-face {
   font-family: "Satoshi";
   src: url("/fonts/satoshi/Satoshi-Light.woff2") format("woff2");
@@ -40,20 +42,49 @@
   font-display: swap;
 }
 
-@theme {
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-page: #08090d;
+  --theme-panel: #0d1017;
+  --theme-raised: #121722;
+  --theme-fg: #f1ede4;
+  --theme-cobalt: #0b7cff;
+  --theme-cobalt-deep: #0055c8;
+  --theme-ember: #ff6a3d;
+  --theme-grid: rgb(255 255 255 / 0.055);
+  --theme-glow-blue: rgba(11, 124, 255, 0.24);
+  --theme-glow-blue-soft: rgba(11, 124, 255, 0.06);
+  --theme-glow-ember: rgba(255, 90, 42, 0.14);
+  --theme-card-shadow: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --theme-page: #f2eee6;
+  --theme-panel: #faf8f3;
+  --theme-raised: #fffdf9;
+  --theme-fg: #0b0d12;
+  --theme-cobalt: #0057c8;
+  --theme-cobalt-deep: #0044a3;
+  --theme-ember: #c2410c;
+  --theme-grid: rgb(11 13 18 / 0.055);
+  --theme-glow-blue: rgba(11, 124, 255, 0.16);
+  --theme-glow-blue-soft: rgba(11, 124, 255, 0.04);
+  --theme-glow-ember: rgba(255, 90, 42, 0.1);
+  --theme-card-shadow: rgba(58, 46, 28, 0.18);
+}
+
+@theme inline {
   --font-sans: "Satoshi", "Segoe UI", sans-serif;
 
-  --color-ink: #08090d;
-  --color-ink-soft: #0f1219;
-  --color-ink-line: #1d2230;
-  --color-paper: #f1ede4;
-  --color-paper-soft: #f8f6f1;
-  --color-cobalt: #0b7cff;
-  --color-cobalt-deep: #0055c8;
-  --color-navy: #061a33;
-  --color-ember: #ff5a2a;
-  --color-mist: #a3abb8;
-  --color-slate-ink: #4d5665;
+  --color-page: var(--theme-page);
+  --color-panel: var(--theme-panel);
+  --color-raised: var(--theme-raised);
+  --color-fg: var(--theme-fg);
+  --color-cobalt: var(--theme-cobalt);
+  --color-cobalt-deep: var(--theme-cobalt-deep);
+  --color-ember: var(--theme-ember);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -62,14 +93,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-ink);
+    background-color: var(--color-page);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-page);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1.5;
@@ -142,7 +173,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background-color: var(--color-cobalt);
+    background-color: var(--theme-cobalt);
     flex: none;
   }
 
@@ -154,16 +185,29 @@
   }
 
   .body-copy {
-    color: var(--color-slate-ink);
+    color: color-mix(in srgb, var(--theme-fg) 68%, transparent);
     font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
     line-height: 1.6;
   }
 
   .blueprint {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+      linear-gradient(to right, var(--theme-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--theme-grid) 1px, transparent 1px);
     background-size: 4.5rem 4.5rem;
+  }
+
+  .glow-cobalt {
+    background: radial-gradient(
+      circle,
+      var(--theme-glow-blue) 0%,
+      var(--theme-glow-blue-soft) 42%,
+      transparent 68%
+    );
+  }
+
+  .glow-ember {
+    background: radial-gradient(circle, var(--theme-glow-ember) 0%, transparent 65%);
   }
 
   .link-underline {
@@ -210,4 +254,16 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Custom cursor: only active when the fine-pointer, no-reduced-motion cursor is mounted. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: auto !important;
 }

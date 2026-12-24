@@ -4,7 +4,7 @@ import { gsap } from "@/lib/gsap";
 import { contact, services } from "@/data/site";
 
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-white/12 bg-ink/70 px-4 py-3 text-base text-paper placeholder:text-paper/50 disabled:cursor-not-allowed disabled:opacity-80";
+  "mt-2 w-full rounded-lg border border-fg/15 bg-page/70 px-4 py-3 text-base text-fg placeholder:text-fg/45 disabled:cursor-not-allowed disabled:opacity-80";
 
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,22 +42,22 @@ export function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/10 bg-ink text-paper"
+      className="relative scroll-mt-24 overflow-hidden border-t border-fg/10 bg-panel text-fg"
     >
       <div className="blueprint pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -right-32 top-0 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(11,124,255,0.24)_0%,transparent_65%)]"
+        className="glow-cobalt pointer-events-none absolute -right-32 top-0 h-[38rem] w-[38rem] rounded-full"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-48 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(255,90,42,0.14)_0%,transparent_65%)]"
+        className="glow-ember pointer-events-none absolute -bottom-48 left-1/3 h-[30rem] w-[30rem] rounded-full"
         aria-hidden="true"
       />
 
       <div className="shell section-pad relative">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-paper/65" data-contact-reveal>
+            <p className="eyebrow text-fg/70" data-contact-reveal>
               Start a conversation
             </p>
             <h2
@@ -66,7 +66,7 @@ export function Contact() {
             >
               Tell us what you&apos;re building.
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/65" data-contact-reveal>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-fg/65" data-contact-reveal>
               Whether you need a new website, a store that sells better or a hand keeping
               things running, start with a short conversation. We will tell you honestly
               what it takes.
@@ -76,13 +76,13 @@ export function Contact() {
               <li>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="group flex items-start gap-4 text-paper transition-colors hover:text-white"
+                  className="group flex items-start gap-4 text-fg transition-colors hover:text-cobalt"
                 >
-                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-cobalt transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
+                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-fg/15 text-cobalt transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
                     <Mail size={17} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-sm text-paper/60">Email</span>
+                    <span className="block text-sm text-fg/60">Email</span>
                     <span className="mt-0.5 block text-lg font-medium">{contact.email}</span>
                   </span>
                 </a>
@@ -90,24 +90,24 @@ export function Contact() {
               <li>
                 <a
                   href={contact.phoneHref}
-                  className="group flex items-start gap-4 text-paper transition-colors hover:text-white"
+                  className="group flex items-start gap-4 text-fg transition-colors hover:text-cobalt"
                 >
-                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-cobalt transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
+                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-fg/15 text-cobalt transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
                     <Phone size={17} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-sm text-paper/60">Phone</span>
+                    <span className="block text-sm text-fg/60">Phone</span>
                     <span className="mt-0.5 block text-lg font-medium">{contact.phoneDisplay}</span>
                   </span>
                 </a>
               </li>
               {contact.offices.map((office) => (
                 <li key={office.label} className="flex items-start gap-4">
-                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-cobalt">
+                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-fg/15 text-cobalt">
                     <MapPin size={17} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-sm text-paper/60">{office.label}</span>
+                    <span className="block text-sm text-fg/60">{office.label}</span>
                     <span className="mt-0.5 block text-lg font-medium leading-snug">
                       {office.lines.join(", ")}
                     </span>
@@ -118,18 +118,18 @@ export function Contact() {
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7" data-contact-reveal>
-            <div className="rounded-3xl border border-white/10 bg-ink-soft/85 p-6 backdrop-blur-sm sm:p-9">
+            <div className="rounded-3xl border border-fg/10 bg-raised/85 p-6 backdrop-blur-sm sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-2xl font-medium tracking-tight text-paper">
+                <h3 className="text-2xl font-medium tracking-tight text-fg">
                   Project enquiry
                 </h3>
-                <span className="rounded-full border border-ember/40 bg-ember/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-[#ffb093]">
+                <span className="rounded-full border border-ember/40 bg-ember/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-ember">
                   Form paused
                 </span>
               </div>
               <p
                 id="form-paused-note"
-                className="mt-4 rounded-xl border border-white/10 bg-ink/60 px-4 py-3.5 text-sm leading-relaxed text-paper/70"
+                className="mt-4 rounded-xl border border-fg/10 bg-page/70 px-4 py-3.5 text-sm leading-relaxed text-fg/70"
               >
                 The enquiry form is switched off while the new backend is being built. Email
                 or call us in the meantime and we will get back to you.
@@ -139,7 +139,7 @@ export function Contact() {
                 <fieldset disabled className="grid gap-5 border-0 p-0 sm:grid-cols-2">
                   <legend className="sr-only">Project enquiry (currently disabled)</legend>
 
-                  <label className="block text-sm font-medium text-paper/75">
+                  <label className="block text-sm font-medium text-fg/75">
                     Name
                     <input
                       type="text"
@@ -150,7 +150,7 @@ export function Contact() {
                     />
                   </label>
 
-                  <label className="block text-sm font-medium text-paper/75">
+                  <label className="block text-sm font-medium text-fg/75">
                     Email
                     <input
                       type="email"
@@ -161,9 +161,9 @@ export function Contact() {
                     />
                   </label>
 
-                  <label className="block text-sm font-medium text-paper/75">
+                  <label className="block text-sm font-medium text-fg/75">
                     Company
-                    <span className="font-normal text-paper/60"> (optional)</span>
+                    <span className="font-normal text-fg/60"> (optional)</span>
                     <input
                       type="text"
                       name="company"
@@ -173,7 +173,7 @@ export function Contact() {
                     />
                   </label>
 
-                  <label className="block text-sm font-medium text-paper/75">
+                  <label className="block text-sm font-medium text-fg/75">
                     What do you need?
                     <select name="service" defaultValue="" className={fieldClass}>
                       <option value="" disabled>
@@ -188,7 +188,7 @@ export function Contact() {
                     </select>
                   </label>
 
-                  <label className="block text-sm font-medium text-paper/75 sm:col-span-2">
+                  <label className="block text-sm font-medium text-fg/75 sm:col-span-2">
                     Project details
                     <textarea
                       name="message"
@@ -202,7 +202,7 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled
-                      className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-paper px-7 text-base font-medium text-ink opacity-65 sm:w-auto"
+                      className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-fg px-7 text-base font-medium text-page opacity-65 sm:w-auto"
                     >
                       Send enquiry
                       <ArrowUpRight size={18} aria-hidden="true" />

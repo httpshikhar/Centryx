@@ -74,16 +74,16 @@ export function Principles() {
     <section
       ref={sectionRef}
       id="principles"
-      className="relative overflow-hidden border-y border-white/10 bg-ink text-paper"
+      className="relative overflow-hidden border-y border-fg/10 bg-panel text-fg"
     >
       <div
-        className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(11,124,255,0.18)_0%,transparent_65%)]"
+        className="glow-cobalt pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full"
         aria-hidden="true"
       />
       <div className="shell section-pad relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-paper/65" data-principles-head>
+            <p className="eyebrow text-fg/70" data-principles-head>
               Working with us
             </p>
             <h2
@@ -94,7 +94,7 @@ export function Principles() {
             </h2>
           </div>
           <p
-            className="max-w-sm text-lg leading-relaxed text-paper/65 lg:col-span-4 lg:col-start-9"
+            className="max-w-sm text-lg leading-relaxed text-fg/65 lg:col-span-4 lg:col-start-9"
             data-principles-head
           >
             We keep the process simple and the expectations clear, so your team can stay
@@ -103,7 +103,7 @@ export function Principles() {
         </div>
 
         <div
-          className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 sm:mt-20"
+          className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-fg/10 bg-fg/10 sm:grid-cols-2 sm:mt-20"
           data-principles-grid
         >
           {principles.map((principle) => {
@@ -112,16 +112,16 @@ export function Principles() {
             return (
               <article
                 key={principle.title}
-                className="group relative bg-ink p-7 transition-colors duration-300 hover:bg-ink-soft sm:p-9"
+                className="group relative bg-page p-7 transition-colors duration-300 hover:bg-raised sm:p-9"
                 data-principle
               >
-                <span className="flex size-11 items-center justify-center rounded-full border border-white/12 text-cobalt transition-colors duration-300 group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
+                <span className="flex size-11 items-center justify-center rounded-full border border-fg/15 text-cobalt transition-colors duration-300 group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
                   <Icon size={19} aria-hidden="true" />
                 </span>
-                <h3 className="mt-6 text-[clamp(1.45rem,2.2vw,1.9rem)] font-medium leading-tight tracking-[-0.025em] text-paper">
+                <h3 className="mt-6 text-[clamp(1.45rem,2.2vw,1.9rem)] font-medium leading-tight tracking-[-0.025em] text-fg">
                   {principle.title}
                 </h3>
-                <p className="mt-3 max-w-md text-base leading-relaxed text-paper/60">
+                <p className="mt-3 max-w-md text-base leading-relaxed text-fg/65">
                   {principle.body}
                 </p>
               </article>

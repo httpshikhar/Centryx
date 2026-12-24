@@ -65,11 +65,11 @@ export function Intro() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="scroll-mt-24 bg-paper text-ink">
+    <section ref={sectionRef} id="about" className="scroll-mt-24 bg-page text-fg">
       <div className="shell section-pad">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-ink/70" data-intro-reveal>
+            <p className="eyebrow text-fg/70" data-intro-reveal>
               Who we are
             </p>
             <h2
@@ -82,9 +82,9 @@ export function Intro() {
 
           <div className="lg:col-span-6 lg:col-start-7">
             <div data-intro-reveal>
-              <MarkerText className="text-[clamp(1.4rem,2.1vw,1.95rem)] font-medium leading-[1.45] tracking-[-0.02em] text-ink">
+              <MarkerText className="text-[clamp(1.4rem,2.1vw,1.95rem)] font-medium leading-[1.45] tracking-[-0.02em] text-fg">
                 We design, build and look after the{" "}
-                <Mark type="underline" color="#ff5a2a">
+                <Mark type="underline" color="var(--theme-ember)">
                   digital systems
                 </Mark>{" "}
                 your business runs on.
@@ -101,7 +101,7 @@ export function Intro() {
             </p>
 
             <dl
-              className="mt-11 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-3"
+              className="mt-11 grid gap-8 border-t border-fg/15 pt-8 sm:grid-cols-3"
               data-intro-reveal
             >
               {stats.map((stat) => (
@@ -109,12 +109,12 @@ export function Intro() {
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
                     <span
-                      className="block text-5xl font-bold tracking-[-0.04em] text-ink"
+                      className="block text-5xl font-bold tracking-[-0.04em] text-fg"
                       data-count={stat.value}
                     >
                       {stat.value}
                     </span>
-                    <span className="mt-2 block max-w-[13rem] text-sm leading-snug text-ink/60">
+                    <span className="mt-2 block max-w-[13rem] text-sm leading-snug text-fg/65">
                       {stat.label}
                     </span>
                   </dd>
@@ -124,7 +124,7 @@ export function Intro() {
 
             <Link
               to="/about"
-              className="link-underline mt-10 text-base font-medium text-ink"
+              className="link-underline mt-10 text-base font-medium text-fg"
               data-intro-reveal
             >
               More about Centryx

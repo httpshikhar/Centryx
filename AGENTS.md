@@ -107,7 +107,9 @@ Lockfile: `skills-lock.json`.
 - Backend (later): MongoDB (likely Atlas) + Node API in `backend/`. Not started.
 - Homepage is built with 10 sections: hero, client marquee, intro, services, scroll-driven 3D system stage, selected work, process, working principles, FAQ, contact CTA. Legacy testimonials and placeholder pricing were intentionally not carried over; the contact form is rendered disabled until the backend exists.
 - Other routes currently render a "coming soon" placeholder; build them only after the homepage design is locked.
+- Theme: dark default with a light mode, toggled from the header (sun/moon), persisted in `localStorage` under `centryx-theme`; tokens live in `frontend/src/index.css`, light logo is `public/images/logo-ink.png`. No flash on load (inline script in `index.html`).
 - Brand direction: dark ink / warm paper / cobalt / ember, Satoshi type, existing logo retained. Responsive, keyboard accessible, reduced-motion support, real copy only.
+- Custom cursor: two-element ring + dot (`CustomCursor.tsx`, GSAP quickTo, `mix-blend-difference`), grows on interactive elements, only on fine-pointer devices with reduced-motion off; inputs keep the native caret/cursor.
 - Contact details in `frontend/src/data/site.ts` are legacy-primary candidates (`hello@centryx.in`, `+91 99903 65764`, Noida + Los Angeles addresses) and still need owner confirmation.
 - Frontend requirements: mobile-first responsive, keyboard accessible, reduced-motion support, real copy (no lorem ipsum / invented claims), no preset purple/neon clichés unless brand direction calls for it.
 

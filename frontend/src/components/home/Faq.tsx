@@ -76,12 +76,12 @@ export function Faq() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="faq" className="scroll-mt-24 bg-paper-soft text-ink">
+    <section ref={sectionRef} id="faq" className="scroll-mt-24 bg-page text-fg">
       <div className="shell section-pad">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow text-ink/70" data-faq-head>
+              <p className="eyebrow text-fg/70" data-faq-head>
                 Questions
               </p>
               <h2
@@ -97,26 +97,26 @@ export function Faq() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <div className="border-t border-ink/15" data-faq-list>
+            <div className="border-t border-fg/15" data-faq-list>
               {faqs.map((faq, index) => (
                 <details
                   key={faq.question}
-                  className="group border-b border-ink/15"
+                  className="group border-b border-fg/15"
                   open={index === 0}
                   data-faq-item
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-[clamp(1.2rem,2vw,1.5rem)] font-medium leading-snug tracking-[-0.02em] text-ink">
+                    <h3 className="text-[clamp(1.2rem,2vw,1.5rem)] font-medium leading-snug tracking-[-0.02em] text-fg">
                       {faq.question}
                     </h3>
                     <span
-                      className="flex size-9 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink transition-[background-color,color,transform,border-color] duration-300 group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-paper"
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full border border-fg/20 text-fg transition-[background-color,color,transform,border-color] duration-300 group-open:rotate-45 group-open:border-fg group-open:bg-fg group-open:text-page"
                       aria-hidden="true"
                     >
                       <Plus size={17} />
                     </span>
                   </summary>
-                  <p className="max-w-2xl pb-7 pr-10 text-base leading-relaxed text-ink/65 sm:text-lg">
+                  <p className="max-w-2xl pb-7 pr-10 text-base leading-relaxed text-fg/65 sm:text-lg">
                     {faq.answer}
                   </p>
                 </details>
