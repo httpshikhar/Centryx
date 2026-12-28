@@ -1,6 +1,13 @@
 # Centryx frontend
 
-Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 rebuild of the Centryx marketing site. The legacy HTML/PHP site in the repository root stays intact until the rebuild replaces it.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 rebuild of the Centryx marketing site. The legacy HTML/PHP files in the repository root remain untouched as content reference only; Vercel serves this `frontend/` app.
+
+## Deploying (Vercel)
+
+- Set the Vercel project **Root Directory** to `frontend` (the Next app lives one level below the repository root).
+- Add the environment variables from `.env.example` in Vercel Project Settings (`MONGODB_URI` and `MONGODB_DB` are required for the contact form; `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` and `NEXT_PUBLIC_SITE_URL` enable and brand the emails).
+- Allow Vercel's IPs in MongoDB Atlas network access (or `0.0.0.0/0` for testing).
+- The contact API rate limit is in-memory per serverless instance, so on Vercel it limits per instance rather than globally (noted in `src/app/api/contact/route.ts`).
 
 ## Commands
 

@@ -6,11 +6,11 @@ Context for agents working in this repository. Based on an inspection of the leg
 
 Marketing website for **Centryx**, an IT services company ("Empowering brands through the right partnership"). The repository root holds the legacy static HTML/CSS/JS site (jQuery, Bootstrap 5, Owl Carousel, Font Awesome, local fonts) with one PHP contact-form handler (`send-email.php`), extracted from a cPanel backup (`domains/centryxsoftware.com/public_html`). The rebuild lives in `frontend/`.
 
-Rebuild status on `react-rebuild`:
+Rebuild status on `main` (built in `frontend/`):
 - **Phase 1 (done):** Next.js 16 App Router frontend with animated (GSAP), scroll-driven interactions, 3D, Kokonut UI components, all core content pages and a live contact API.
 - **Contact backend (done, env-dependent):** `POST /api/contact` validates submissions, stores them in MongoDB and, when `RESEND_API_KEY` is set, sends a branded lead-notification email to the team and a branded thank-you email to the visitor via `src/lib/email.ts` + `src/lib/email-templates.ts`. Without `MONGODB_URI` it returns 503 instead of faking success.
-- **Phase 2 (later):** move hardcoded content from `frontend/src/data/site.ts` into MongoDB-backed content, and decide when the Next app replaces the legacy root site.
-- `main` stays as the legacy PHP site until the rebuild is ready to replace it. Legacy root HTML/PHP remains untouched on `react-rebuild` as content reference.
+- **Phase 2 (later):** move hardcoded content from `frontend/src/data/site.ts` into MongoDB-backed content, and remove the legacy root HTML/PHP once it is no longer needed as reference.
+- `main` now carries the Next.js rebuild in `frontend/`; the legacy root HTML/PHP remains in the repository untouched as content reference and is not served by the Next app. For Vercel, the project Root Directory must be `frontend`.
 
 ## 2. Legacy inventory
 
@@ -91,8 +91,9 @@ Fonts: Satoshi (local, assets/fonts/satoshi), Butler (local display serif), Mont
 - `send-email.php` contains only recipient addresses, no secrets. Do not commit real credentials; future backend config must use env vars.
 
 ## 5. Repository state
-- Branches: `main` (legacy site), `react-rebuild` (current working branch), `origin/main` pushed; `react-rebuild` locally only until pushed.
-- Commit `76db4cd` — initial import of legacy site. Commit `7a5f50f` — added agent skills + `skills-lock.json`. Commit `0aaa02b` — Vite/React homepage rebuild. Commit `a0aa23b` — light/dark theme toggle + custom cursor. Current work on `react-rebuild` migrates the frontend to Next.js 16 App Router, builds all core pages and wires the contact API + MongoDB.
+- Branches: `main` (deployed Next.js rebuild in `frontend/`, legacy reference files at root), `react-rebuild` (same history, fast-forwarded into `main`), `origin/main` pushed for Vercel.
+- Commit `76db4cd` — initial import of legacy site. Commit `7a5f50f` — added agent skills + `skills-lock.json`. Commit `0aaa02b` — Vite/React homepage rebuild. Commit `a0aa23b` — light/dark theme toggle + custom cursor. Commit `37be3e0` — Next.js 16 migration, core pages, contact API + MongoDB. Commit `6a5fa40` — read-only repeatable contact API self-check. Commit `0651859` — branded lead notification + client thank-you emails.
+- `frontend/.env.local` holds local MongoDB/Resend secrets and is git-ignored. Vercel needs the same variables (`MONGODB_URI`, `MONGODB_DB`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`) configured in the project settings, plus Atlas network access for Vercel.
 
 ## 6. Installed agent skills
 Project-level in `.agents/skills/`:
