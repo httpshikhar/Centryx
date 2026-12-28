@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { MongoClient } from "mongodb";
 import { z } from "zod";
-import { contact as contactDetails, services } from "@/data/site";
+import { services } from "@/data/site";
+import { sendContactEmails } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -22,8 +23,6 @@ const contactSchema = z.object({
     .max(4000),
   website: z.string().max(200).optional().default(""),
 });
-
-type ContactSubmission = z.infer<typeof contactSchema>;
 
 // shortcut: per-instance in-memory rate limit; move to a shared store if abuse appears across many serverless instances.
 const RATE_LIMIT_MAX = 5;
@@ -61,53 +60,6 @@ function getMongoClient(uri: string): Promise<MongoClient> {
   }
 
   return mongoClientPromise;
-}
-
-async function sendNotification(data: ContactSubmission): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-
-  if (!apiKey) {
-    return;
-  }
-
-  const to = process.env.CONTACT_TO_EMAIL || contactDetails.email;
-  const from = process.env.CONTACT_FROM_EMAIL || "Centryx Website <onboarding@resend.dev>";
-
-  const text = [
-    "New project enquiry from the Centryx website",
-    "",
-    `Name: ${data.name}`,
-    `Email: ${data.email}`,
-    `Company: ${data.company || "—"}`,
-    `Service: ${data.service}`,
-    "",
-    "Message:",
-    data.message,
-  ].join("\n");
-
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: data.email,
-        subject: `New website enquiry from ${data.name}`,
-        text,
-      }),
-    });
-
-    if (!response.ok) {
-      console.error("Contact email notification failed with status", response.status);
-    }
-  } catch (error) {
-    // The enquiry is already stored in MongoDB; a failed notification should not fail the request.
-    console.error("Contact email notification failed", error);
-  }
 }
 
 export async function POST(request: Request) {
@@ -194,7 +146,9 @@ export async function POST(request: Request) {
     );
   }
 
-  await sendNotification(data);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin;
+
+  await sendContactEmails(data, siteUrl);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

@@ -31,8 +31,10 @@ Copy `.env.example` to `.env.local` and fill in the values:
 
 - `MONGODB_URI` - MongoDB connection string (required for the form to accept enquiries; without it `POST /api/contact` returns 503).
 - `MONGODB_DB` - database name (defaults to `centryx`). Submissions go to `contact_submissions`.
-- `RESEND_API_KEY` (optional) - enables email notification when an enquiry is stored.
-- `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (optional) - email notification sender/recipient.
+- `RESEND_API_KEY` (optional) - enables the two branded emails sent when an enquiry is stored: a lead notification to `CONTACT_TO_EMAIL` and a thank-you copy to the visitor.
+- `CONTACT_TO_EMAIL` (optional) - lead notification recipient(s), comma-separated; defaults to `hello@centryx.in`.
+- `CONTACT_FROM_EMAIL` (optional) - sender for both emails; must be on a domain verified in Resend (defaults to `Centryx <hello@centryx.in>`).
+- `NEXT_PUBLIC_SITE_URL` (optional) - public site URL used for links and the logo in those emails; defaults to the request origin.
 
 Secrets stay in `.env.local` and are git-ignored. `npm run check:contact` is read-only by default (validation, honeypot and rate-limit checks only). Set `CHECK_DB_WRITE=1` to also submit one valid test enquiry (`self-check@centryx.invalid`); with `MONGODB_URI` configured that inserts a row you should delete afterwards, and without it the API returns 503.
 
