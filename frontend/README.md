@@ -34,7 +34,7 @@ Copy `.env.example` to `.env.local` and fill in the values:
 - `RESEND_API_KEY` (optional) - enables email notification when an enquiry is stored.
 - `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (optional) - email notification sender/recipient.
 
-Secrets stay in `.env.local` and are git-ignored. The self-check script expects an unconfigured DB to return 503 and a configured DB to return 201.
+Secrets stay in `.env.local` and are git-ignored. `npm run check:contact` is read-only by default (validation, honeypot and rate-limit checks only). Set `CHECK_DB_WRITE=1` to also submit one valid test enquiry (`self-check@centryx.invalid`); with `MONGODB_URI` configured that inserts a row you should delete afterwards, and without it the API returns 503.
 
 ## Layout
 
