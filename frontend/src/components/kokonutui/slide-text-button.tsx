@@ -11,7 +11,7 @@
  */
 
 import type { AnchorHTMLAttributes } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface SlideTextButtonProps
@@ -52,7 +52,7 @@ export default function SlideTextButton({
         variantStyles,
         className
       )}
-      to={href}
+      href={href}
       {...props}
     >
       {/* Both labels share one grid cell, so the wider one sets the width

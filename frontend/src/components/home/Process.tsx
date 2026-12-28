@@ -1,3 +1,5 @@
+"use client";
+
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { processSteps } from "@/data/site";

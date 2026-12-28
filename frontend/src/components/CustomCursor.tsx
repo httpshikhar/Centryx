@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";

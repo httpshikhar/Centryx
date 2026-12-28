@@ -3,6 +3,8 @@
   "plugins": ["react", "typescript", "oxc"],
   "ignorePatterns": [
     "dist/**",
+    ".next/**",
+    "next-env.d.ts",
     "node_modules/**",
     ".taste-skill/**",
     ".agents/**",

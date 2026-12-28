@@ -1,27 +1,50 @@
 # Centryx frontend
 
-React + TypeScript + Vite rebuild of the Centryx marketing site. The legacy HTML/PHP site in the repository root stays intact until the rebuild replaces it.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 rebuild of the Centryx marketing site. The legacy HTML/PHP site in the repository root stays intact until the rebuild replaces it.
 
 ## Commands
 
 ```bash
 npm install
-npm run dev       # local dev server
-npm run build     # typecheck + production build
-npm run lint      # oxlint, including the vendored anti-slop rules
-npm run preview   # serve dist/
+npm run dev            # local dev server (http://localhost:3000)
+npm run build          # production build
+npm run start          # serve the production build
+npm run lint           # oxlint, including the vendored anti-slop rules
+npm run typecheck      # tsc --noEmit
+npm run check:contact  # HTTP self-check for POST /api/contact (server must be running)
 ```
+
+## Routes
+
+- `/` - homepage (hero, clients, intro, services, 3D system stage, selected work, process, principles, FAQ, contact)
+- `/about` - company overview, working principles, team
+- `/services` - six services overview; `/services/[slug]` - service detail pages
+- `/work` - case-study listing with sector filters; `/work/[slug]` - 12 case studies
+- `/contact` - enquiry form, contact details, FAQ
+- `not-found` - 404 page
+- `POST /api/contact` - contact form handler (zod validation, honeypot, rate limit, MongoDB, optional Resend email)
+- Legacy `*.html` and `projects/*.html` URLs redirect to the new routes via `next.config.ts`.
+
+## Contact form and environment
+
+Copy `.env.example` to `.env.local` and fill in the values:
+
+- `MONGODB_URI` - MongoDB connection string (required for the form to accept enquiries; without it `POST /api/contact` returns 503).
+- `MONGODB_DB` - database name (defaults to `centryx`). Submissions go to `contact_submissions`.
+- `RESEND_API_KEY` (optional) - enables email notification when an enquiry is stored.
+- `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (optional) - email notification sender/recipient.
+
+Secrets stay in `.env.local` and are git-ignored. The self-check script expects an unconfigured DB to return 503 and a configured DB to return 201.
 
 ## Layout
 
-- `src/pages/` — route-level pages; the homepage is live, other routes show a "coming soon" placeholder until rebuilt.
-- `src/components/home/` — homepage sections.
-- `src/components/kokonutui/` — Kokonut UI components adapted to React Router (MIT, see file headers).
-- `src/hooks/useTheme.ts` — dark/light theme state, persisted to `localStorage` and syncs `data-theme` + `meta[name="theme-color"]`.
-- `src/components/CustomCursor.tsx` — ring + dot cursor for fine pointers (disabled for reduced motion and touch).
-- `src/data/site.ts` — content and contact data (cleaned from the legacy site).
-- `tools/oxlint/anti-slop/` — vendored lint plugin; provenance in `UPSTREAM.md`.
+- `src/app/` - App Router layout, pages, `not-found.tsx`, `globals.css` (theme tokens), `api/contact/route.ts`.
+- `src/components/home/` - homepage sections.
+- `src/components/` - shared UI (`PageHero`, `Reveal`, `CtaBand`, `WorkGrid`, `ContactForm`, `ContactChannels`, `Header`, `Footer`, `CustomCursor`, `RouteScroll`).
+- `src/components/kokonutui/` - Kokonut UI components adapted to Next.js (MIT, see file headers).
+- `src/data/site.ts` - services, case studies, process, principles, team and contact content (cleaned from the legacy site).
+- `src/hooks/useTheme.ts` - dark/light theme state, persisted to `localStorage` under `centryx-theme`, syncing `data-theme` and `meta[name="theme-color"]`; an inline script in `app/layout.tsx` prevents a flash on load.
+- `src/hooks/useMediaQuery.ts` - media query and reduced-motion hooks.
+- `tools/oxlint/anti-slop/` - vendored lint plugin; provenance in `UPSTREAM.md`.
 
-The header theme button switches between dark (default) and light mode.
-
-The contact form is intentionally disabled until the backend exists.
+The header theme button switches between dark (default) and light mode. The custom cursor and GSAP/3D animations respect `prefers-reduced-motion`.

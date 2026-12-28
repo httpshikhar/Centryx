@@ -1,5 +1,7 @@
+"use client";
+
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { featuredWork } from "@/data/site";
@@ -116,7 +118,7 @@ export function Work() {
               manufacturers, retailers and fintech teams.
             </p>
             <Link
-              to="/work"
+              href="/work"
               className="link-underline mt-6 text-base font-medium text-fg"
             >
               See all case studies
@@ -132,7 +134,7 @@ export function Work() {
               className={cn("min-w-0", tileSpan[index])}
               data-work-card
             >
-              <Link to={study.path} className="group block">
+              <Link href={study.path} className="group block">
                 <div
                   className={cn(
                     "relative overflow-hidden rounded-2xl border border-fg/10 bg-raised",

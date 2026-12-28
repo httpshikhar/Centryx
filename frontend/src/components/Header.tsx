@@ -1,17 +1,15 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import SlideTextButton from "@/components/kokonutui/slide-text-button";
 import { primaryNav } from "@/data/site";
-import type { Theme } from "@/hooks/useTheme";
+import { useTheme } from "@/hooks/useTheme";
 
-interface HeaderProps {
-  theme: Theme;
-  onToggleTheme: () => void;
-}
-
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header() {
+  const { theme, toggleTheme: onToggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const closeMenu = () => setOpen(false);
   const nextThemeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
@@ -41,7 +39,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-5">
       <div className="shell relative z-50">
         <div className="flex items-center justify-between gap-3 rounded-full border border-fg/10 bg-page/85 py-2.5 pl-4 pr-2.5 backdrop-blur-xl sm:gap-4 sm:pl-6">
-          <Link to="/" aria-label="Centryx home" className="shrink-0" onClick={closeMenu}>
+          <Link href="/" aria-label="Centryx home" className="shrink-0" onClick={closeMenu}>
             <Logo className="h-7 w-auto sm:h-8" />
           </Link>
 
@@ -49,7 +47,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             {primaryNav.map((item) => (
               <Link
                 key={item.label}
-                to={item.to}
+                href={item.href}
                 onClick={closeMenu}
                 className="text-sm font-medium text-fg/75 transition-colors duration-200 hover:text-fg"
               >
@@ -77,7 +75,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               <SlideTextButton
                 text="Start a project"
                 hoverText="Let's talk"
-                href="/#contact"
+                href="/contact"
                 className="h-10 px-5 text-sm md:min-w-0"
                 onClick={closeMenu}
               />
@@ -106,7 +104,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             {primaryNav.map((item) => (
               <Link
                 key={item.label}
-                to={item.to}
+                href={item.href}
                 className="border-b border-fg/10 py-5 text-3xl font-bold tracking-tight text-fg"
                 onClick={closeMenu}
               >
@@ -118,7 +116,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             <SlideTextButton
               text="Start a project"
               hoverText="Let's talk"
-              href="/#contact"
+              href="/contact"
               className="h-12 w-full px-6 text-base md:min-w-0"
               onClick={closeMenu}
             />

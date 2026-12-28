@@ -9,7 +9,7 @@ import { Principles } from "@/components/home/Principles";
 import { Faq } from "@/components/home/Faq";
 import { Contact } from "@/components/home/Contact";
 
-export function Home() {
+export default function HomePage() {
   return (
     <>
       <Hero />

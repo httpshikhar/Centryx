@@ -1,29 +1,11 @@
+"use client";
+
 import { useLayoutEffect, useRef } from "react";
 import { Compass, Handshake, MessagesSquare, ShieldCheck } from "lucide-react";
 import { gsap } from "@/lib/gsap";
+import { principles } from "@/data/site";
 
-const principles = [
-  {
-    icon: Handshake,
-    title: "One team, start to finish",
-    body: "The people who scope your project stay on it through design, build and launch. Less handover, fewer lost details.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Plain updates, every week",
-    body: "You see progress in working software rather than status decks, and you can give feedback while changes are still cheap.",
-  },
-  {
-    icon: Compass,
-    title: "Decisions tied to goals",
-    body: "Every feature and page has a reason. We agree how success will be measured before we start, then check against it.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Built to be looked after",
-    body: "Clear code, documentation and backups mean your site is easy to maintain — by us or by your own team.",
-  },
-];
+const principleIcons = [Handshake, MessagesSquare, Compass, ShieldCheck];
 
 export function Principles() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -106,8 +88,8 @@ export function Principles() {
           className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-fg/10 bg-fg/10 sm:grid-cols-2 sm:mt-20"
           data-principles-grid
         >
-          {principles.map((principle) => {
-            const Icon = principle.icon;
+          {principles.map((principle, index) => {
+            const Icon = principleIcons[index] ?? Compass;
 
             return (
               <article

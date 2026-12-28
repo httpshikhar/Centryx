@@ -4,12 +4,13 @@ Context for agents working in this repository. Based on an inspection of the leg
 
 ## 1. What this repository is
 
-Marketing website for **Centryx**, an IT services company ("Empowering brands through the right partnership"). The current site is a static HTML/CSS/JS site (jQuery, Bootstrap 5, Owl Carousel, Font Awesome, local fonts) with one PHP contact-form handler (`send-email.php`). It was extracted from a cPanel backup (`domains/centryxsoftware.com/public_html`).
+Marketing website for **Centryx**, an IT services company ("Empowering brands through the right partnership"). The repository root holds the legacy static HTML/CSS/JS site (jQuery, Bootstrap 5, Owl Carousel, Font Awesome, local fonts) with one PHP contact-form handler (`send-email.php`), extracted from a cPanel backup (`domains/centryxsoftware.com/public_html`). The rebuild lives in `frontend/`.
 
-A rebuild is planned on `react-rebuild`:
-- **Phase 1 (current):** new React frontend, animated (GSAP), scroll-driven interactions, 3D, Kokonut UI components.
-- **Phase 2 (later):** MongoDB-backed backend; content moves from hardcoded HTML into the database.
-- `main` stays as the legacy PHP site until the rebuild is ready to replace it.
+Rebuild status on `react-rebuild`:
+- **Phase 1 (done):** Next.js 16 App Router frontend with animated (GSAP), scroll-driven interactions, 3D, Kokonut UI components, all core content pages and a live contact API.
+- **Contact backend (done, env-dependent):** `POST /api/contact` validates submissions, stores them in MongoDB and optionally emails via Resend. Without `MONGODB_URI` it returns 503 instead of faking success.
+- **Phase 2 (later):** move hardcoded content from `frontend/src/data/site.ts` into MongoDB-backed content, and decide when the Next app replaces the legacy root site.
+- `main` stays as the legacy PHP site until the rebuild is ready to replace it. Legacy root HTML/PHP remains untouched on `react-rebuild` as content reference.
 
 ## 2. Legacy inventory
 
@@ -91,7 +92,7 @@ Fonts: Satoshi (local, assets/fonts/satoshi), Butler (local display serif), Mont
 
 ## 5. Repository state
 - Branches: `main` (legacy site), `react-rebuild` (current working branch), `origin/main` pushed; `react-rebuild` locally only until pushed.
-- Commit `76db4cd` — initial import of legacy site. Commit `7a5f50f` — added agent skills + `skills-lock.json`.
+- Commit `76db4cd` — initial import of legacy site. Commit `7a5f50f` — added agent skills + `skills-lock.json`. Commit `0aaa02b` — Vite/React homepage rebuild. Commit `a0aa23b` — light/dark theme toggle + custom cursor. Current work on `react-rebuild` migrates the frontend to Next.js 16 App Router, builds all core pages and wires the contact API + MongoDB.
 
 ## 6. Installed agent skills
 Project-level in `.agents/skills/`:
@@ -102,19 +103,21 @@ Project-level in `.agents/skills/`:
 Lockfile: `skills-lock.json`.
 
 ## 7. Frontend stack & conventions (confirmed)
-- Frontend lives in `frontend/`: Vite + React + TypeScript + Tailwind CSS v4, GSAP + ScrollTrigger (free plugins), Three.js via React Three Fiber/Drei (lazy-loaded 3D scene in the homepage "system" section), Kokonut UI components (MIT, adapted under `src/components/kokonutui/`).
-- Anti-slop Oxlint plugin is vendored at `frontend/tools/oxlint/anti-slop/` (provenance in `UPSTREAM.md`); `npm run lint` in `frontend/` runs it. The opt-in Effect plugin is not enabled.
-- Backend (later): MongoDB (likely Atlas) + Node API in `backend/`. Not started.
-- Homepage is built with 10 sections: hero, client marquee, intro, services, scroll-driven 3D system stage, selected work, process, working principles, FAQ, contact CTA. Legacy testimonials and placeholder pricing were intentionally not carried over; the contact form is rendered disabled until the backend exists.
-- Other routes currently render a "coming soon" placeholder; build them only after the homepage design is locked.
-- Theme: dark default with a light mode, toggled from the header (sun/moon), persisted in `localStorage` under `centryx-theme`; tokens live in `frontend/src/index.css`, light logo is `public/images/logo-ink.png`. No flash on load (inline script in `index.html`).
+- Frontend lives in `frontend/`: Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 (via `@tailwindcss/postcss`), GSAP + ScrollTrigger (free plugins), Three.js via React Three Fiber/Drei (lazy-loaded with `next/dynamic` `ssr: false` in the homepage "system" section), Kokonut UI components (MIT, adapted under `src/components/kokonutui/`). `mongodb` (official driver) and `zod` serve the contact API.
+- App Router files live in `frontend/src/app/`: `layout.tsx` (metadata, font preloads, theme inline script, Header/Footer/CustomCursor/RouteScroll), `page.tsx` (homepage), `not-found.tsx`, `globals.css` (theme tokens), `api/contact/route.ts`, plus route folders below. Shared UI is in `frontend/src/components/`, content in `frontend/src/data/site.ts`. Path alias `@/* -> src/*`.
+- Routes: `/` (homepage with 10 sections), `/about`, `/services`, `/services/[slug]` (6 service detail pages), `/work` (category filters), `/work/[slug]` (12 case studies matching the homepage clients: includes Kassio, excludes Co-Living), `/contact`, 404. Legacy `*.html` and `projects/*.html` URLs 308-redirect to the new routes via `frontend/next.config.ts`.
+- Contact form is live: `ContactForm.tsx` posts JSON to `POST /api/contact`, which validates with zod, enforces a honeypot and an in-memory rate limit (5 per 10 min per IP; shortcut noted in code), inserts into MongoDB `contact_submissions`, and optionally emails via Resend. Returns 201 on success, 400 on validation errors, 429 when rate limited, 503 when `MONGODB_URI` is unset, 500 on DB failure. Env vars are documented in `frontend/.env.example` (`MONGODB_URI`, `MONGODB_DB`, optional `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`). Never commit `.env*` secrets.
+- Anti-slop Oxlint plugin is vendored at `frontend/tools/oxlint/anti-slop/` (provenance in `UPSTREAM.md`); `npm run lint` in `frontend/` runs it. The opt-in Effect plugin is not enabled. `npm run typecheck` runs `tsc --noEmit`. `npm run check:contact` is an HTTP self-check for the contact API against a running server (`BASE_URL` defaults to `http://127.0.0.1:3000`).
+- Theme: dark default with a light mode, toggled from the header (sun/moon), persisted in `localStorage` under `centryx-theme`; tokens live in `frontend/src/app/globals.css`, light logo is `public/images/logo-ink.png`. No flash on load (inline script in `app/layout.tsx`; `<html suppressHydrationWarning>`).
 - Brand direction: dark ink / warm paper / cobalt / ember, Satoshi type, existing logo retained. Responsive, keyboard accessible, reduced-motion support, real copy only.
 - Custom cursor: two-element ring + dot (`CustomCursor.tsx`, GSAP quickTo, `mix-blend-difference`), grows on interactive elements, only on fine-pointer devices with reduced-motion off; inputs keep the native caret/cursor.
-- Contact details in `frontend/src/data/site.ts` are legacy-primary candidates (`hello@centryx.in`, `+91 99903 65764`, Noida + Los Angeles addresses) and still need owner confirmation.
+- Scroll/hash handling: `RouteScroll.tsx` resets scroll to top on pathname change and scrolls to `#hash` targets (honours reduced motion). Homepage anchor IDs: `#about`, `#services`, `#system`, `#work`, `#process`, `#principles`, `#faq`, `#contact`.
+- Contact details in `frontend/src/data/site.ts` are approved for use: `hello@centryx.in`, `+91 99903 65764`, Noida (Sec-50, Uttar Pradesh 201301) and Los Angeles (68 Ventura Blvd, Studio City, CA 91604).
 - Frontend requirements: mobile-first responsive, keyboard accessible, reduced-motion support, real copy (no lorem ipsum / invented claims), no preset purple/neon clichés unless brand direction calls for it.
 
 ## 8. Working rules for agents
 - Do not delete or overwrite legacy HTML/PHP on `react-rebuild` until the replacement is ready; keep legacy files intact as content reference.
 - Ask before adding dependencies or making brand/content decisions that conflict with the section above.
-- Frontend candidate contact details (unconfirmed, see section 7): `hello@centryx.in`, `+91 99903 65764`, Noida + Los Angeles addresses.
 - Never reproduce the placeholder pricing cards, dead blog links, or mismatched FAQs in the new frontend.
+- Do not fake contact form success: if `MONGODB_URI` is missing the API must return 503, and secrets stay in env vars.
+- Before finishing frontend work, run `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`. `next-env.d.ts` and `.next/`/`.env*` are generated or local and git-ignored (`.env.example` stays tracked).

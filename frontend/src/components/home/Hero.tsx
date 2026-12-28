@@ -1,5 +1,7 @@
+"use client";
+
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowDownRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { heroCards } from "@/data/site";
@@ -152,7 +154,7 @@ export function Hero() {
               className="h-12 bg-cobalt-deep px-7 text-base text-white hover:bg-[#003a85] md:min-w-0"
             />
             <Link
-              to="/#work"
+              href="/#work"
               className="link-underline text-base font-medium text-fg/85 hover:text-fg"
             >
               See selected work

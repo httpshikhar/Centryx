@@ -1,5 +1,7 @@
+"use client";
+
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { services } from "@/data/site";
@@ -77,7 +79,7 @@ export function Services() {
               Most projects need more than one skill. We bring strategy, design, engineering and
               growth together so nothing gets lost between vendors.
             </p>
-            <Link to="/services" className="link-underline mt-6 text-base font-medium text-fg">
+            <Link href="/services" className="link-underline mt-6 text-base font-medium text-fg">
               Explore all services
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
@@ -168,7 +170,7 @@ export function Services() {
                           ))}
                         </ul>
                         <Link
-                          to={service.path}
+                          href={service.path}
                           className="link-underline mt-5 text-base font-medium text-fg"
                         >
                           Explore service

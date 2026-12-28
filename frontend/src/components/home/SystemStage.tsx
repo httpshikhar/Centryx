@@ -1,10 +1,14 @@
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import dynamic from "next/dynamic";
 import { ScrollTrigger, gsap } from "@/lib/gsap";
 import { useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
-const SystemScene = lazy(() =>
-  import("@/components/home/SystemScene").then((module) => ({ default: module.SystemScene }))
+const SystemScene = dynamic(
+  () => import("@/components/home/SystemScene").then((module) => module.SystemScene),
+  { ssr: false, loading: () => <StaticStack /> }
 );
 
 interface Beat {
@@ -271,9 +275,7 @@ export function SystemStage() {
             </div>
 
             <div ref={canvasWrapRef} className="relative col-span-7 h-[68svh]">
-              <Suspense fallback={<StaticStack />}>
-                <SystemScene progressRef={progressRef} active={inView} />
-              </Suspense>
+              <SystemScene progressRef={progressRef} active={inView} />
             </div>
           </div>
 

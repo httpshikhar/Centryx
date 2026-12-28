@@ -1,5 +1,7 @@
+"use client";
+
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { Mark, MarkerText } from "@/components/kokonutui/marker-text";
@@ -123,7 +125,7 @@ export function Intro() {
             </dl>
 
             <Link
-              to="/about"
+              href="/about"
               className="link-underline mt-10 text-base font-medium text-fg"
               data-intro-reveal
             >

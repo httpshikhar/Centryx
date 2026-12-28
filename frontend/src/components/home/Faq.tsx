@@ -1,3 +1,5 @@
+"use client";
+
 import { useLayoutEffect, useRef } from "react";
 import { Plus } from "lucide-react";
 import { gsap } from "@/lib/gsap";

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { contact, primaryNav, services } from "@/data/site";
 
@@ -10,7 +10,7 @@ export function Footer() {
       <div className="shell py-14 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link to="/" aria-label="Centryx home" className="inline-block">
+            <Link href="/" aria-label="Centryx home" className="inline-block">
               <Logo className="h-9 w-auto" />
             </Link>
             <p className="mt-6 max-w-sm text-base leading-relaxed text-fg/65">
@@ -23,14 +23,14 @@ export function Footer() {
             <h2 className="text-sm font-medium text-fg/65">Explore</h2>
             <ul className="mt-5 space-y-3">
               <li>
-                <Link to="/" className="text-base text-fg/80 transition-colors hover:text-fg">
+                <Link href="/" className="text-base text-fg/80 transition-colors hover:text-fg">
                   Home
                 </Link>
               </li>
               {primaryNav.map((item) => (
                 <li key={item.label}>
                   <Link
-                    to={item.to}
+                    href={item.href}
                     className="text-base text-fg/80 transition-colors hover:text-fg"
                   >
                     {item.label}
@@ -46,7 +46,7 @@ export function Footer() {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    to={service.path}
+                    href={service.path}
                     className="text-base text-fg/80 transition-colors hover:text-fg"
                   >
                     {service.name}

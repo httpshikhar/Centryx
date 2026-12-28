@@ -4,14 +4,24 @@ export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "centryx-theme";
 
-function readInitialTheme(): Theme {
+function readDocumentTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  // Null until mounted: the server and first client render both show the dark default,
+  // then we adopt whatever the inline head script already applied from localStorage.
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
+    setTheme(readDocumentTheme());
+  }, []);
+
+  useEffect(() => {
+    if (theme === null) {
+      return;
+    }
+
     document.documentElement.dataset.theme = theme;
 
     try {
@@ -25,7 +35,8 @@ export function useTheme() {
       ?.setAttribute("content", theme === "dark" ? "#08090d" : "#f2eee6");
   }, [theme]);
 
-  const toggleTheme = () => setTheme((current) => (current === "dark" ? "light" : "dark"));
+  const current = theme ?? "dark";
+  const toggleTheme = () => setTheme(current === "dark" ? "light" : "dark");
 
-  return { theme, toggleTheme };
+  return { theme: current, toggleTheme };
 }
